@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "target": "es2024",
+        "lib": ["es2024"],
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "skipLibCheck": true
+    },
+    // not covered by "include", since worker.ts has the same name
+    "files": ["src/worker/worker.d.ts"],
+    "include": ["src/worker"]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+src/worker/worker.d.ts
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+*.log
+.vscode/settings.json

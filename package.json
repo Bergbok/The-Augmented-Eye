@@ -1,0 +1,36 @@
+{
+    "name": "the-augmented-eye",
+    "version": "0.0.0",
+    "private": true,
+    "license": "ISC",
+    "type": "module",
+    "scripts": {
+        "prepare": "vp config && wrangler types src/worker/worker.d.ts",
+        "dev": "vp dev",
+        "build": "vp build",
+        "preview": "vp build && vp preview",
+        "deploy": "vp build && wrangler deploy",
+        "check": "wrangler types src/worker/worker.d.ts && vp check",
+        "fmt": "vp fmt && pnpm run fmt:php",
+        "fmt:php": "docker run --rm --user \"$(id -u):$(id -g)\" -v .:/code ghcr.io/php-cs-fixer/php-cs-fixer:3-php8.4 fix",
+        "typecheck": "wrangler types src/worker/worker.d.ts && vp check --no-fmt --no-lint"
+    },
+    "devDependencies": {
+        "@cloudflare/oxlint-config": "^0.4.0",
+        "@cloudflare/vite-plugin": "^1.72.4",
+        "typescript": "^7.1.2",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+        "vite-plus": "1.12.0",
+        "wrangler": "^4.177.0"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "^12.0.0",
+            "onFail": "download"
+        }
+    },
+    "engines": {
+        "node": "^22.19.0 || ^24.11.0 || >=26.0.0"
+    }
+}
