@@ -1,0 +1,27 @@
+name = 'the-augmented-eye'
+main = 'src/worker/worker.ts'
+compatibility_date = '2026-12-01'
+account_id = '0a240ca802f40f082b038fefe780e8d8'
+
+[observability]
+enabled = true
+
+[[containers]]
+name = 'TheAugmentedEye'
+class_name = 'TheAugmentedEye'
+scheduling_policy = 'durable_object'
+
+[containers.images.base]
+dockerfile = './Dockerfile'
+
+[[durable_objects.bindings]]
+name = 'THE_AUGMENTED_EYE'
+class_name = 'TheAugmentedEye'
+
+[exports.TheAugmentedEye]
+type = 'durable-object'
+storage = 'sqlite'
+
+[[routes]]
+pattern = 'the-augmented-eye.bergbok.computer'
+custom_domain = true
