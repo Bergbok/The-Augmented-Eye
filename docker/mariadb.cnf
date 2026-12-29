@@ -1,0 +1,9 @@
+[mariadbd]
+bind-address = 127.0.0.1
+skip-name-resolve
+character-set-server = utf8mb4
+# same lenient mode as XAMPP, which the site was written against
+sql_mode = NO_ENGINE_SUBSTITUTION
+# keep memory usage low
+performance_schema = OFF
+innodb_buffer_pool_size = 32M
